@@ -97,7 +97,7 @@ print(f"\n=== Classification report del mejor modelo ({best_name}) ===")
 print(classification_report(y_test, best_model.predict(X_test),
                              target_names=["Sin enfermedad", "Con enfermedad"]))
 
-# Importancia de variables (si el modelo lo soporta) del mejor modelo basado en árboles, y de RF siempre
+# Importancia de variables del mejor modelo (solo si el modelo la proporciona, p. ej. los basados en árboles)
 if hasattr(best_model, "feature_importances_"):
     imp = pd.Series(best_model.feature_importances_, index=feature_names).sort_values(ascending=False)
     print(f"\nImportancia de variables ({best_name}):")

@@ -14,7 +14,7 @@ Desarrollar y comparar modelos de aprendizaje automático para la clasificación
 ```
 tfm-clasificacion-cardiovascular/
 ├── data/
-│   └── heart.csv                  # Dataset original (UCI Heart Disease)
+│   └── heart.csv                  # Dataset proporcionado por el máster (UCI Heart Disease, Cleveland)
 ├── scripts/
 │   ├── 01_eda.py                   # Análisis exploratorio inicial (estadísticos, nulos, duplicados)
 │   ├── 02_eda_plots.py             # Gráficas de EDA
