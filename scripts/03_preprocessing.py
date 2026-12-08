@@ -12,8 +12,13 @@ from sklearn.preprocessing import StandardScaler, OneHotEncoder
 from sklearn.compose import ColumnTransformer
 import joblib
 
-OUT = "/home/claude/tfm_cardiovascular/outputs"
-df = pd.read_pickle(f"{OUT}/heart_raw.pkl")
+from pathlib import Path
+
+# Rutas relativas a la raíz del repositorio (reproducible en cualquier equipo)
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "outputs"
+OUT.mkdir(exist_ok=True)
+df = pd.read_pickle(OUT / "heart_raw.pkl")
 
 # 1. Target binario
 df["target"] = (df["num"] > 0).astype(int)
@@ -47,12 +52,8 @@ preprocessor = ColumnTransformer(
 X_train_proc = preprocessor.fit_transform(X_train)
 X_test_proc = preprocessor.transform(X_test)
 
-feature_names = (
-    continuous
-    + list(preprocessor.named_transformers_["nom"].get_feature_names_out(nominal))
-    + binary
-    + ordinal
-)
+# Nombres de variables obtenidos del propio ColumnTransformer (garantiza el orden correcto)
+feature_names = [n.split("__", 1)[1] for n in preprocessor.get_feature_names_out()]
 
 print("\nNúmero de variables tras preprocesado:", X_train_proc.shape[1])
 print("Variables:", feature_names)
@@ -63,6 +64,6 @@ joblib.dump(
         "y_train": y_train.values, "y_test": y_test.values,
         "feature_names": feature_names, "preprocessor": preprocessor,
     },
-    f"{OUT}/processed_data.joblib",
+    OUT / "processed_data.joblib",
 )
 print("\nGuardado processed_data.joblib")

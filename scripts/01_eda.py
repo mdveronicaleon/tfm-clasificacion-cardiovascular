@@ -4,11 +4,19 @@ TFM: Clasificación de enfermedades cardiovasculares
 """
 import pandas as pd
 import numpy as np
+from pathlib import Path
+
+# Rutas relativas a la raíz del repositorio (reproducible en cualquier equipo)
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data" / "heart.csv"
+OUT = ROOT / "outputs"
+OUT.mkdir(exist_ok=True)
 
 pd.set_option("display.max_columns", None)
 pd.set_option("display.width", 160)
 
-df = pd.read_csv("/home/claude/tfm_cardiovascular/data/heart.csv")
+# Se leen también los "?" que usa el fichero original de UCI para los valores ausentes
+df = pd.read_csv(DATA, na_values="?")
 
 print("=== Forma del dataset ===")
 print(df.shape)
@@ -30,6 +38,14 @@ for col in df.columns:
 print("\n=== Nulos explícitos (NaN) ===")
 print(df.isna().sum())
 
+# Nota sobre valores ausentes: el fichero original processed.cleveland.data de UCI tiene
+# 6 registros con valores ausentes ("?"): 4 en 'ca' y 2 en 'thal'. En la versión de heart.csv
+# empleada en este trabajo esos 6 valores ya vienen imputados con la moda de cada variable
+# (ca = 0; thal = 3), por lo que se conservan los 303 pacientes.
+print("\n=== Frecuencias de ca y thal (comprobación de la imputación por la moda) ===")
+print(df["ca"].value_counts().sort_index())
+print(df["thal"].value_counts().sort_index())
+
 print("\n=== Distribución de la variable objetivo 'num' (0=sin enfermedad, 1-4=grados de enfermedad) ===")
 print(df["num"].value_counts().sort_index())
 print("\nBinarizada (0 vs 1+):")
@@ -43,5 +59,5 @@ for col in ["trestbps", "chol", "thalach"]:
 print("\n=== Filas duplicadas ===")
 print(df.duplicated().sum())
 
-df.to_pickle("/home/claude/tfm_cardiovascular/outputs/heart_raw.pkl")
+df.to_pickle(OUT / "heart_raw.pkl")
 print("\nGuardado heart_raw.pkl")

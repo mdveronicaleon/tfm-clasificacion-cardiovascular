@@ -8,8 +8,13 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-OUT = "/home/claude/tfm_cardiovascular/outputs"
-df = pd.read_pickle(f"{OUT}/heart_raw.pkl")
+from pathlib import Path
+
+# Rutas relativas a la raíz del repositorio (reproducible en cualquier equipo)
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "outputs"
+OUT.mkdir(exist_ok=True)
+df = pd.read_pickle(OUT / "heart_raw.pkl")
 
 # Target binarizado: 0 = sin enfermedad, 1 = enfermedad presente (grados 1-4 agrupados)
 df["target"] = (df["num"] > 0).astype(int)
@@ -27,7 +32,7 @@ axes[1].set_title("Distribución binarizada")
 axes[1].set_xticklabels(["Sin enfermedad (0)", "Con enfermedad (1)"], rotation=0)
 axes[1].set_ylabel("Nº pacientes")
 plt.tight_layout()
-plt.savefig(f"{OUT}/fig01_distribucion_target.png", dpi=150)
+plt.savefig(OUT / "fig01_distribucion_target.png", dpi=150)
 plt.close()
 
 # 2. Histogramas de variables numéricas continuas
@@ -39,7 +44,7 @@ for i, col in enumerate(num_vars):
     axes[i].set_title(col)
 axes[-1].axis("off")
 plt.tight_layout()
-plt.savefig(f"{OUT}/fig02_histogramas_numericas.png", dpi=150)
+plt.savefig(OUT / "fig02_histogramas_numericas.png", dpi=150)
 plt.close()
 
 # 3. Matriz de correlación
@@ -48,7 +53,7 @@ corr = df.drop(columns=["num"]).corr()
 sns.heatmap(corr, annot=True, fmt=".2f", cmap="RdBu_r", center=0, ax=ax, annot_kws={"size": 7})
 ax.set_title("Matriz de correlación")
 plt.tight_layout()
-plt.savefig(f"{OUT}/fig03_correlacion.png", dpi=150)
+plt.savefig(OUT / "fig03_correlacion.png", dpi=150)
 plt.close()
 
 # 4. Variables categóricas vs target
@@ -63,7 +68,7 @@ for i, col in enumerate(cat_vars):
 handles, labels = axes[0].get_legend_handles_labels()
 fig.legend(handles, ["Sin enfermedad", "Con enfermedad"], loc="lower center", ncol=2)
 plt.tight_layout(rect=[0, 0.04, 1, 1])
-plt.savefig(f"{OUT}/fig04_categoricas_vs_target.png", dpi=150)
+plt.savefig(OUT / "fig04_categoricas_vs_target.png", dpi=150)
 plt.close()
 
 # 5. Edad y sexo vs enfermedad (boxplot)
@@ -73,7 +78,7 @@ ax.set_xticklabels(["Sin enfermedad", "Con enfermedad"])
 ax.set_title("Edad por presencia de enfermedad y sexo")
 ax.legend(title="Sexo", labels=["Mujer (0)", "Hombre (1)"])
 plt.tight_layout()
-plt.savefig(f"{OUT}/fig05_edad_sexo_target.png", dpi=150)
+plt.savefig(OUT / "fig05_edad_sexo_target.png", dpi=150)
 plt.close()
 
 print("Figuras guardadas en", OUT)

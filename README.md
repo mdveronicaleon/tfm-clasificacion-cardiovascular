@@ -7,12 +7,12 @@ Trabajo Fin de Máster — Máster en Inteligencia Artificial en Salud.
 Desarrollar y comparar modelos de aprendizaje automático para la clasificación binaria de presencia/ausencia de enfermedad cardiovascular, a partir del dataset público **UCI Heart Disease (Cleveland)**.
 
 - Fuente de los datos: https://archive.ics.uci.edu/dataset/45/heart+disease
-- 303 pacientes, 13 variables predictoras + variable objetivo (`num`, grado de enfermedad 0–4, binarizada aquí en 0 = sin enfermedad / 1 = con enfermedad).
+- 303 pacientes (los 6 valores ausentes del fichero original de UCI, 4 en `ca` y 2 en `thal`, vienen imputados con la moda en esta versión de `heart.csv`), 13 variables predictoras + variable objetivo (`num`, grado de enfermedad 0–4, binarizada aquí en 0 = sin enfermedad / 1 = con enfermedad).
 
 ## Estructura del repositorio
 
 ```
-tfm_cardiovascular/
+tfm-clasificacion-cardiovascular/
 ├── data/
 │   └── heart.csv                  # Dataset original (UCI Heart Disease)
 ├── scripts/
@@ -22,7 +22,8 @@ tfm_cardiovascular/
 │   ├── 04_modelado.py              # Entrenamiento y comparación de 6 modelos (CV 5-fold + test)
 │   ├── 05_comparacion_modelos_plot.py  # Curvas ROC y matriz de confusión del modelo final
 │   ├── 06_optimizacion_interpretacion.py  # Ajuste de hiperparámetros + interpretabilidad del modelo final
-│   └── 07_shap.py                  # Interpretabilidad adicional con SHAP (impacto global e individual)
+│   ├── 07_shap.py                  # Interpretabilidad adicional con SHAP (impacto global e individual)
+│   └── 08_bootstrap_ic.py          # Intervalos de confianza (bootstrap) y validación cruzada repetida
 ├── outputs/                        # Figuras, tablas de resultados y objetos entrenados (generados al ejecutar)
 ├── requirements.txt
 └── README.md
@@ -32,17 +33,17 @@ tfm_cardiovascular/
 
 ```bash
 pip install -r requirements.txt
-cd scripts
-python 01_eda.py
-python 02_eda_plots.py
-python 03_preprocessing.py
-python 04_modelado.py
-python 05_comparacion_modelos_plot.py
-python 06_optimizacion_interpretacion.py
-python 07_shap.py
+python scripts/01_eda.py
+python scripts/02_eda_plots.py
+python scripts/03_preprocessing.py
+python scripts/04_modelado.py
+python scripts/05_comparacion_modelos_plot.py
+python scripts/06_optimizacion_interpretacion.py
+python scripts/07_shap.py
+python scripts/08_bootstrap_ic.py
 ```
 
-Cada script guarda sus resultados (figuras, tablas `.csv`, objetos `.joblib`) en `outputs/`.
+Los scripts usan rutas relativas a la raíz del repositorio, por lo que pueden ejecutarse desde cualquier carpeta. Cada script guarda sus resultados (figuras, tablas `.csv`, objetos `.joblib`) en `outputs/`.
 
 ## Modelos comparados
 

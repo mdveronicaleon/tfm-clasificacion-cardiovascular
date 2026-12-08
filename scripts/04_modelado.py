@@ -16,8 +16,13 @@ from sklearn.metrics import (
     confusion_matrix, classification_report
 )
 
-OUT = "/home/claude/tfm_cardiovascular/outputs"
-data = joblib.load(f"{OUT}/processed_data.joblib")
+from pathlib import Path
+
+# Rutas relativas a la raíz del repositorio (reproducible en cualquier equipo)
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "outputs"
+OUT.mkdir(exist_ok=True)
+data = joblib.load(OUT / "processed_data.joblib")
 X_train, X_test = data["X_train"], data["X_test"]
 y_train, y_test = data["y_train"], data["y_test"]
 feature_names = data["feature_names"]
@@ -81,9 +86,9 @@ print(cv_df.to_string(index=False))
 print("\n=== Resultados sobre conjunto de TEST (hold-out) ===")
 print(test_df.to_string(index=False))
 
-cv_df.to_csv(f"{OUT}/cv_results.csv", index=False)
-test_df.to_csv(f"{OUT}/test_results.csv", index=False)
-joblib.dump(fitted_models, f"{OUT}/fitted_models.joblib")
+cv_df.to_csv(OUT / "cv_results.csv", index=False)
+test_df.to_csv(OUT / "test_results.csv", index=False)
+joblib.dump(fitted_models, OUT / "fitted_models.joblib")
 
 # Reporte de clasificación detallado del mejor modelo por AUC-ROC en test
 best_name = test_df.iloc[0]["Modelo"]

@@ -17,8 +17,13 @@ from sklearn.metrics import (
     confusion_matrix, classification_report
 )
 
-OUT = "/home/claude/tfm_cardiovascular/outputs"
-data = joblib.load(f"{OUT}/processed_data.joblib")
+from pathlib import Path
+
+# Rutas relativas a la raíz del repositorio (reproducible en cualquier equipo)
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "outputs"
+OUT.mkdir(exist_ok=True)
+data = joblib.load(OUT / "processed_data.joblib")
 X_train, X_test = data["X_train"], data["X_test"]
 y_train, y_test = data["y_train"], data["y_test"]
 feature_names = data["feature_names"]
@@ -69,7 +74,7 @@ interp_df = pd.DataFrame({
 pd.set_option("display.float_format", lambda x: f"{x:.3f}")
 print("\n=== Interpretación — Odds Ratios (Regresión Logística optimizada) ===")
 print(interp_df.to_string(index=False))
-interp_df.to_csv(f"{OUT}/logreg_odds_ratios.csv", index=False)
+interp_df.to_csv(OUT / "logreg_odds_ratios.csv", index=False)
 
 # 4. Gráfica de odds ratios
 fig, ax = plt.subplots(figsize=(7, 6))
@@ -81,8 +86,8 @@ ax.set_xlabel("Odds Ratio (referencia = 1)")
 ax.set_title("Odds Ratios — Regresión Logística (modelo final optimizado)")
 ax.invert_yaxis()
 plt.tight_layout()
-plt.savefig(f"{OUT}/fig08_odds_ratios.png", dpi=150)
+plt.savefig(OUT / "fig08_odds_ratios.png", dpi=150)
 plt.close()
 
-joblib.dump(best_model, f"{OUT}/modelo_final_logreg.joblib")
+joblib.dump(best_model, OUT / "modelo_final_logreg.joblib")
 print("\nGuardado: logreg_odds_ratios.csv, fig08_odds_ratios.png, modelo_final_logreg.joblib")
