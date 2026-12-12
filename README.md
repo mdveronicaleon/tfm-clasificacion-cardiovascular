@@ -1,6 +1,6 @@
 # TFM — Clasificación de enfermedades cardiovasculares
 
-Trabajo Fin de Máster — Máster en Inteligencia Artificial en Salud.
+Trabajo Fin de Máster — Máster en Aplicaciones de IA en Sanidad.
 
 ## Objetivo
 
